@@ -7,9 +7,9 @@
 Entry for the make.fun bounty "Funniest One-Line Excuse Your Umbrella Could Give for Vanishing in the Rain".
 
 `main.ts` writes the umbrella's excuse to `/output/entry.txt`. The
-umbrella denies leaving its owner in the rain: the wind promoted
-it to kite mid-storm and forgot the paperwork, so it is still the
-same umbrella, just working from the sky.
+umbrella denies vanishing: its owner lent it to coworker Greg in
+October 2024, and it has been living in Greg's Honda trunk under
+two jumper cables ever since — never lost, just never returned.
 
 Run the entry program with:
 

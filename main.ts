@@ -8,17 +8,20 @@ import {
 import { dirname } from "node:path";
 
 // Funniest one-line excuse an umbrella could give for vanishing
-// in the rain. The umbrella speaks for itself and denies leaving
-// its owner: the wind promoted it to kite in the middle of the
-// storm and forgot the paperwork, so it is still the same
-// umbrella, only working from the sky now.
+// in the rain. The umbrella speaks for itself and denies vanishing:
+// its owner lent it to coworker Greg in October 2024, and it has
+// been living in Greg's Honda trunk under two jumper cables ever
+// since — never lost, just never returned.
 const entry =
-  "I didn't leave you in the rain — the wind promoted me to " +
-  "kite mid-storm and forgot the paperwork, so I'm still your " +
-  "umbrella, just working from the sky.";
+  "You lent me to your coworker Greg in October 2024, and I " +
+  "have been living in his Honda trunk under two jumper cables " +
+  "ever since.";
 
-if (entry.length < 1 || entry.length > 280) {
-  throw new Error(`entry length ${entry.length} outside 1..280`);
+if (entry.length !== 128 || entry.length > 280) {
+  throw new Error(`entry length ${entry.length} is not the pinned 128 (cap 280)`);
+}
+if (!entry.endsWith(".")) {
+  throw new Error("entry must end with a period");
 }
 if (entry.includes("\n") || entry.includes("\r")) {
   throw new Error("entry must be a single line");
@@ -35,6 +38,9 @@ chmodSync(out, 0o644);
 const back = readFileSync(out, "utf8");
 if (back !== entry) {
   throw new Error("entry read-back mismatch");
+}
+if (back.endsWith("\n") || back.endsWith("\r")) {
+  throw new Error("output must not end with a newline");
 }
 if ((statSync(out).mode & 0o777) !== 0o644) {
   throw new Error("entry mode is not 0644");
